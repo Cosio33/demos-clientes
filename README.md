@@ -2,7 +2,7 @@
 
 Demos y propuestas de automatización de WhatsApp con IA para negocios en CDMX.
 
-Repo privado. Las páginas publicadas con GitHub Pages son públicas por URL, el repo no.
+Repo público desde 2026-12-02 por decisión de Cosio33 para activar GitHub Pages (en plan Free, Pages no funciona en repo privado). Las páginas publicadas con GitHub Pages son públicas por URL.
 
 ## Equipo
 
@@ -94,12 +94,12 @@ Meta AI pasa el texto del demo / propuesta y Muse lo convierte a HTML y lo sube 
 
 ## Estado
 
-- [x] Repo privado `demos-clientes` creado
+- [x] Repo `demos-clientes` creado (ahora público, ver arriba)
 - [x] Estructura de carpetas creada
 - [x] GitHub Pages activado en `main`, carpeta root
-- [ ] `ceramica/index.html` — pendiente de pegar el Código 1 de Meta AI
-- [ ] `ceramica-propuesta/index.html` — pendiente de pegar el Código 2 de Meta AI
-- [ ] `plantillas/artesanias/index.html` — será copia del demo de Cerámica
+- [x] `ceramica/index.html` — demo subido 2026-12-02, tal cual de Meta AI (61K)
+- [x] `ceramica-propuesta/index.html` — propuesta subida 2026-12-02 (57K); único cambio: nombre real reemplazado por alias Cosio33 en 6 líneas, por regla de privacidad
+- [x] `plantillas/artesanias/index.html` — copia del demo de Cerámica
 - [ ] `plantillas/restaurantes/index.html` — pendiente
 - [ ] `plantillas/salones/index.html` — pendiente
 

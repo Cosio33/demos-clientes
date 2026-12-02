@@ -1,13 +1,1072 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Propuesta en preparación — Cerámica Ángeles de Luz</title>
+<title>Propuesta Piloto · Cerámica Ángeles de Luz</title>
+<meta name="description" content="Propuesta piloto de automatización de WhatsApp para Cerámica Ángeles de Luz: alcance, cronograma, inversión y aceptación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F4ED;
+  --bg-warm:#F2EADD;
+  --surface:#FFFFFF;
+  --surface-2:#F5EFE5;
+  --surface-3:#EDE3D5;
+  --ink:#1D1915;
+  --ink-soft:#40372F;
+  --muted:#6E6157;
+  --line:#E6DBCB;
+  --line-strong:#D6C6B0;
+  --brand:#10695C;
+  --brand-strong:#0A4A41;
+  --brand-soft:#E4F1ED;
+  --accent:#B2542C;
+  --accent-soft:#FBEDE5;
+  --gold:#C98A2E;
+  --gold-soft:#FAF0DB;
+  --wa:#128C4A;
+  --wa-soft:#E8F6ED;
+  --danger:#AE2A21;
+  --danger-soft:#FBEBE9;
+  --radius:22px;
+  --radius-lg:28px;
+  --shadow-xs:0 1px 2px rgba(29,25,21,.06);
+  --shadow-sm:0 2px 6px -2px rgba(29,25,21,.12);
+  --shadow-md:0 14px 34px -20px rgba(29,25,21,.4);
+  --shadow-lg:0 40px 70px -40px rgba(29,25,21,.5);
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-display:"Fraunces",ui-serif,Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17140F;
+    --bg-warm:#1E1A14;
+    --surface:#211D17;
+    --surface-2:#28231B;
+    --surface-3:#332C22;
+    --ink:#F6F0E6;
+    --ink-soft:#DED5C7;
+    --muted:#B4A797;
+    --line:#3A3228;
+    --line-strong:#4A4034;
+    --brand:#5FC2AE;
+    --brand-strong:#0E443C;
+    --brand-soft:#20322E;
+    --accent:#E99A6E;
+    --accent-soft:#3A2A21;
+    --gold:#E7B45F;
+    --gold-soft:#3A3021;
+    --wa:#2ACB6B;
+    --wa-soft:#1E3427;
+    --danger:#F09C93;
+    --danger-soft:#3A2220;
+    --shadow-xs:0 1px 2px rgba(0,0,0,.4);
+    --shadow-sm:0 2px 6px -2px rgba(0,0,0,.5);
+    --shadow-md:0 14px 34px -20px rgba(0,0,0,.7);
+    --shadow-lg:0 40px 70px -40px rgba(0,0,0,.8);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:132px}
+@media (min-width:700px){html{scroll-padding-top:118px}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.serif{font-family:var(--font-display);font-optical-sizing:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter:saturate(140%) blur(14px);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:14px;padding:13px 0 11px}
+.logo{
+  height:46px;width:46px;flex:none;border-radius:15px;
+  background:linear-gradient(150deg,var(--brand) 0%,var(--brand-strong) 100%);
+  color:#fff;display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:700;font-size:22px;
+  box-shadow:0 8px 18px -10px rgba(10,74,65,.9);
+}
+.header-text{min-width:0;flex:1}
+.header-title{
+  margin:0;font-family:var(--font-display);font-weight:600;
+  font-size:clamp(15px,2.4vw,18px);letter-spacing:-.01em;line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.header-sub{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.35}
+.header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.badge-validity{
+  display:inline-flex;align-items:center;gap:6px;
+  border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--gold-soft);color:#7A5413;
+  font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:6px 11px;white-space:nowrap;
+}
+@media (prefers-color-scheme:dark){.badge-validity{color:var(--gold)}}
+@media (max-width:720px){.badge-validity{display:none}}
+@media (max-width:560px){
+  .header-inner{gap:10px;padding:11px 0 9px}
+  .logo{height:40px;width:40px;border-radius:13px;font-size:19px}
+  .header-title{font-size:14.5px;line-height:1.2}
+  .header-sub{font-size:11.5px}
+  .header-actions .btn-sm{padding:8px 12px;font-size:12px}
+}
+
+/* ---------- Nav ---------- */
+.section-nav{border-bottom:1px solid transparent}
+.nav-scroll{display:flex;gap:4px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-scroll button{
+  border:0;background:transparent;color:var(--muted);
+  padding:6px 12px;border-radius:999px;white-space:nowrap;cursor:pointer;
+  font-size:12.5px;font-weight:600;transition:background .15s,color .15s;
+}
+.nav-scroll button:hover{background:var(--surface-2);color:var(--ink)}
+.nav-scroll button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;border:1px solid transparent;cursor:pointer;
+  padding:13px 22px;font-size:14.5px;font-weight:700;line-height:1.2;
+  text-decoration:none;transition:transform .15s ease, background .15s, opacity .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 14px 28px -18px rgba(10,74,65,.95)}
+.btn-primary:hover{background:var(--brand-strong)}
+@media (prefers-color-scheme:dark){.btn-primary{color:#0E1A17}.btn-primary:hover{background:#7FD6C4}}
+.btn-dark{background:var(--ink);color:var(--bg);box-shadow:var(--shadow-sm)}
+.btn-dark:hover{opacity:.9}
+.btn-ghost{background:var(--surface);border-color:var(--line-strong);color:var(--ink);box-shadow:var(--shadow-xs)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 24px -16px rgba(18,140,74,.9)}
+.btn-sm{padding:9px 15px;font-size:12.5px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:34px 0 6px;overflow:clip}
+.hero::before{
+  content:"";position:absolute;inset:-34% -8% auto auto;width:600px;height:600px;
+  background:radial-gradient(circle at 50% 50%, rgba(16,105,92,.14), rgba(16,105,92,0) 62%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto auto -46% -22%;width:520px;height:520px;
+  background:radial-gradient(circle at 50% 50%, rgba(178,84,44,.11), rgba(178,84,44,0) 62%);
+  pointer-events:none;
+}
+.hero-card{
+  position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:26px 22px;
+  box-shadow:var(--shadow-md);
+}
+@media (min-width:700px){.hero-card{padding:42px 44px}}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:6px 12px;font-size:11.5px;font-weight:700;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink-soft);
+}
+.pill-brand{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.pill-brand{color:#0E1A17}}
+.pill svg{flex:none}
+.hero h1{
+  margin:20px 0 0;font-family:var(--font-display);font-weight:600;
+  font-size:clamp(2.15rem,7.4vw,4.05rem);line-height:1.02;letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.hero h1 .accent{color:var(--brand);font-style:italic;font-weight:600}
+.hero-lead{margin:18px 0 0;max-width:56ch;font-size:16.5px;color:var(--muted)}
+.hero-lead strong{color:var(--ink)}
+.party-grid{display:grid;gap:12px;margin-top:26px}
+@media (min-width:640px){.party-grid{grid-template-columns:1fr 1fr}}
+.party{
+  border-radius:18px;padding:16px 18px;border:1px solid var(--line);
+  background:var(--surface-2);
+}
+.party-label{
+  margin:0;font-size:10.5px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);
+}
+.party-name{margin:5px 0 0;font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:-.01em}
+.party-line{display:flex;align-items:flex-start;gap:7px;margin:7px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.party-line svg{flex:none;margin-top:2px}
+.party-note{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.party.dark{background:linear-gradient(155deg,var(--brand-strong),#08302B);border-color:transparent;color:#fff}
+.party.dark .party-label{color:rgba(255,255,255,.66)}
+.party.dark .party-line,.party.dark .party-note{color:rgba(255,255,255,.8)}
+.party-tag{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;
+  background:var(--wa);color:#fff;
+}
+@media (prefers-color-scheme:dark){.party-tag{color:#0E1A17}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-cta .btn{flex:1 1 220px}
+.hero-fine{margin:16px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- Sections ---------- */
+main{padding-bottom:8px}
+.section{padding-top:58px}
+@media (min-width:700px){.section{padding-top:82px}}
+.section-head{max-width:720px}
+.kicker-row{display:flex;align-items:center;gap:12px}
+.num{
+  height:36px;width:36px;flex:none;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:700;font-size:14px;
+}
+@media (prefers-color-scheme:dark){.num{color:#0E1A17}}
+.kicker{
+  margin:0;font-size:10.5px;font-weight:800;letter-spacing:.19em;
+  text-transform:uppercase;color:var(--brand);
+}
+.section-title{
+  margin:12px 0 0;font-family:var(--font-display);font-weight:600;
+  font-size:clamp(1.6rem,5.2vw,2.45rem);line-height:1.08;letter-spacing:-.02em;
+  text-wrap:balance;
+}
+.section-sub{margin:10px 0 0;font-size:15px;color:var(--muted);max-width:58ch}
+
+/* ---------- Problem ---------- */
+.grid-3{display:grid;gap:12px;margin-top:24px}
+@media (min-width:760px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;
+}
+.stat{
+  margin:0;font-family:var(--font-display);font-weight:600;
+  font-size:2.6rem;line-height:1;letter-spacing:-.03em;color:var(--accent);
+}
+.card h3{margin:12px 0 0;font-family:var(--font-display);font-weight:600;font-size:18.5px;letter-spacing:-.01em}
+.card p.body{margin:7px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  border-radius:999px;background:var(--surface-2);border:1px solid var(--line);
+  padding:4px 10px;font-size:11.5px;font-weight:600;color:var(--ink-soft);
+}
+.card .question{
+  margin:0;font-family:var(--font-display);font-style:italic;font-weight:500;
+  font-size:16.5px;line-height:1.45;color:var(--ink);
+}
+.pullquote{
+  margin:24px 0 0;background:var(--brand-strong);color:#fff;
+  border-radius:var(--radius);padding:30px 22px;text-align:center;
+}
+@media (min-width:700px){.pullquote{padding:44px 40px}}
+.pullquote p{
+  margin:0 auto;max-width:780px;font-family:var(--font-display);font-weight:500;
+  font-size:clamp(1.25rem,4.4vw,1.95rem);line-height:1.25;letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.pullquote p span{color:#A8E6CE}
+
+/* ---------- Solution ---------- */
+.solution-grid{display:grid;gap:20px;margin-top:24px}
+@media (min-width:900px){.solution-grid{grid-template-columns:1.02fr .98fr;align-items:start}}
+.phone{
+  background:var(--surface-2);border:1.5px solid var(--brand);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);
+}
+.phone-head{display:flex;align-items:center;gap:11px}
+.phone-avatar{
+  height:42px;width:42px;flex:none;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;
+}
+@media (prefers-color-scheme:dark){.phone-avatar{color:#0E1A17}}
+.phone-head p{margin:0}
+.phone-name{font-family:var(--font-display);font-weight:600;font-size:16px}
+.phone-status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 3px var(--wa-soft)}
+.chat{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.bubble{
+  max-width:88%;padding:10px 13px;font-size:13.5px;line-height:1.5;
+  border-radius:16px;overflow-wrap:anywhere;
+}
+.bubble.in{align-self:flex-start;background:var(--surface);border-bottom-left-radius:5px;box-shadow:var(--shadow-xs);color:var(--ink)}
+.bubble.out{align-self:flex-end;background:#DDF3E4;color:#123526;border-bottom-right-radius:5px}
+@media (prefers-color-scheme:dark){.bubble.out{background:#1F4A3B;color:#EAF7EF}}
+.phone-note{margin:14px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55}
+.answers-title{margin:0;font-family:var(--font-display);font-weight:600;font-size:20px;letter-spacing:-.01em}
+.answers{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.answers li{display:flex;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.answers svg{flex:none;color:var(--brand);margin-top:2px}
+.answers b{display:block;font-size:14.5px;font-weight:700}
+.answers span{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ---------- Includes ---------- */
+.two-col{display:grid;gap:26px;margin-top:24px}
+@media (min-width:900px){.two-col{grid-template-columns:1fr 1fr;gap:32px}}
+.list-clean{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.list-clean li{
+  display:flex;align-items:flex-start;gap:11px;background:var(--surface);
+  border:1px solid var(--line);border-radius:15px;padding:12px 15px;
+  font-size:14px;font-weight:600;line-height:1.45;
+}
+.tick{
+  height:23px;width:23px;flex:none;border-radius:50%;background:var(--brand);
+  color:#fff;display:grid;place-items:center;margin-top:1px;
+}
+@media (prefers-color-scheme:dark){.tick{color:#0E1A17}}
+.no-box{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:var(--radius);padding:18px}
+.no-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.no-list li{display:flex;align-items:center;gap:11px;font-size:14.5px;font-weight:600}
+.cross{
+  height:26px;width:26px;flex:none;border-radius:50%;background:var(--surface);
+  color:var(--accent);display:grid;place-items:center;
+}
+.no-note{
+  margin:16px 0 0;background:var(--surface);border-radius:14px;padding:14px;
+  font-size:13.5px;line-height:1.6;color:var(--ink-soft);
+}
+.no-note strong{color:var(--ink)}
+.safety{
+  display:flex;gap:12px;margin-top:14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+}
+.safety svg{flex:none;color:var(--brand);margin-top:2px}
+.safety p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.safety strong{color:var(--ink)}
+
+/* ---------- Timeline ---------- */
+.timeline{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+@media (min-width:640px){.timeline{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.timeline{grid-template-columns:repeat(5,1fr)}}
+.timeline li{
+  position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:18px;
+}
+.day{
+  display:inline-block;border-radius:999px;background:var(--brand-soft);
+  color:var(--brand);padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.03em;
+}
+.timeline h3{margin:12px 0 0;font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.timeline p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+.timeline .arrow{position:absolute;right:14px;top:18px;color:var(--line-strong)}
+@media (max-width:639px){.timeline .arrow{display:none}}
+
+/* ---------- Investment ---------- */
+.currency-note{
+  margin:22px 0 16px;background:var(--gold-soft);border:1px solid var(--line-strong);
+  border-radius:14px;padding:12px 15px;font-size:13.5px;line-height:1.6;color:#6B4A12;
+}
+@media (prefers-color-scheme:dark){.currency-note{color:var(--gold)}}
+.price-table{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.price-head{
+  display:grid;grid-template-columns:1fr auto;gap:12px;
+  background:var(--brand-strong);color:#fff;padding:12px 18px;
+  font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+.price-head span:last-child{text-align:right}
+.price-row{
+  display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+  padding:16px 18px;border-bottom:1px solid var(--line);
+}
+.price-row:last-child{border-bottom:0}
+.price-row.feature{background:var(--surface-2)}
+.price-row.total{background:var(--brand-soft)}
+.price-row p{margin:0}
+.price-name{font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1.3}
+.price-desc{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.price-amount{
+  font-family:var(--font-display);font-weight:600;font-size:19px;
+  letter-spacing:-.02em;white-space:nowrap;text-align:right;
+}
+.price-amount small{display:block;font-family:var(--font-sans);font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.price-amount.big{font-size:22px}
+.price-side{display:grid;gap:12px;margin-top:12px}
+@media (min-width:820px){.price-side{grid-template-columns:1fr 1fr}}
+.pay-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.pay-title{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;font-size:14.5px}
+.pay-title svg{color:var(--brand)}
+.pay-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pay-chip{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.alert{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));border-radius:var(--radius);padding:18px}
+.alert p{margin:0}
+.alert-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--accent)}
+.alert-body{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+
+/* ---------- Checklist ---------- */
+.check-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:22px}
+@media (min-width:700px){.check-panel{padding:24px}}
+.check-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.check-count{margin:0;font-family:var(--font-display);font-weight:600;font-size:16.5px}
+.check-count b{color:var(--brand)}
+.progress{height:9px;width:100%;max-width:240px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.progress i{display:block;height:100%;width:0;border-radius:999px;background:var(--brand);transition:width .3s ease}
+.check-list{display:grid;gap:8px;margin-top:16px}
+.check-row{
+  display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);
+  border-radius:15px;padding:13px 15px;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.check-row:hover{background:var(--surface-2)}
+.check-row:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.check-row input{
+  height:19px;width:19px;flex:none;margin:2px 0 0;accent-color:var(--brand);cursor:pointer;
+}
+.check-row .check-title{display:block;font-size:14.5px;font-weight:700;line-height:1.4}
+.check-row .check-desc{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.5}
+.check-row:has(input:checked) .check-title{text-decoration:line-through;opacity:.62}
+.check-fine{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+
+/* ---------- Agreement ---------- */
+.clauses{display:grid;gap:10px;margin-top:22px}
+@media (min-width:760px){.clauses{grid-template-columns:1fr 1fr}}
+.clause{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.clause h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:16.5px;letter-spacing:-.01em}
+.clause p{margin:7px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.privacy{
+  display:flex;gap:12px;margin-top:12px;background:var(--brand-soft);
+  border:1px solid color-mix(in srgb,var(--brand) 22%,var(--line));
+  border-radius:18px;padding:16px;
+}
+.privacy svg{flex:none;color:var(--brand);margin-top:2px}
+.privacy p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+.faq{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.faq button{
+  display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;
+  background:none;border:0;padding:0;text-align:left;cursor:pointer;
+  font-weight:700;font-size:14px;line-height:1.45;
+}
+.faq button:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.faq .chev{flex:none;transition:transform .2s ease;color:var(--muted)}
+.faq[data-open="true"] .chev{transform:rotate(180deg)}
+.faq-panel{display:none;margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.faq[data-open="true"] .faq-panel{display:block}
+
+/* ---------- Acceptance ---------- */
+.saved-banner{
+  display:flex;gap:12px;background:var(--wa-soft);
+  border:1.5px solid var(--wa);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;
+}
+.saved-banner svg{flex:none;color:var(--wa);margin-top:2px}
+.saved-banner p{margin:0}
+.saved-banner .saved-title{font-weight:700;font-size:14.5px;color:var(--ink)}
+.saved-banner .saved-text{margin-top:3px;font-size:13.5px;color:var(--ink-soft);line-height:1.55}
+.accept-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:20px;box-shadow:var(--shadow-sm);
+}
+@media (min-width:700px){.accept-card{padding:28px}}
+@media (min-width:980px){.accept-grid{display:grid;grid-template-columns:1fr 310px;gap:28px;align-items:start}}
+.field{margin-bottom:14px}
+.field label{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:12.5px;font-weight:700}
+.field label svg{color:var(--muted)}
+.field input{
+  width:100%;border:1px solid var(--line-strong);border-radius:12px;
+  background:var(--bg);color:var(--ink);padding:12px 14px;font:inherit;font-size:14.5px;
+}
+.field input::placeholder{color:color-mix(in srgb,var(--muted) 70%, transparent)}
+.field input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.field.signature input{font-family:var(--font-display);font-style:italic;font-size:18px}
+.field-row{display:grid;gap:14px}
+@media (min-width:560px){.field-row{grid-template-columns:1fr 1fr}}
+.form-fine{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.form-status{
+  margin-top:14px;border-radius:14px;padding:13px 15px;font-size:13.5px;
+  line-height:1.6;display:none;
+}
+.form-status.show{display:block}
+.form-status.ok{background:var(--wa-soft);color:#0B4A2B;border:1px solid var(--wa)}
+@media (prefers-color-scheme:dark){.form-status.ok{color:#B6F2CE}}
+.form-status.err{background:var(--danger-soft);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 35%,var(--line))}
+.form-status strong{display:block;margin-bottom:2px}
+.summary{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.summary h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:17px}
+.sum-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;margin-top:9px}
+.sum-row span{color:var(--muted)}
+.sum-row.total{border-top:1px solid var(--line-strong);padding-top:9px;margin-top:10px;font-weight:700}
+.summary .btn{width:100%;margin-top:14px}
+.wa-note{
+  display:none;margin-top:10px;border-radius:12px;background:var(--surface);
+  border:1px solid var(--line);padding:12px;font-size:12.5px;line-height:1.6;color:var(--muted);
+}
+.wa-note.show{display:block}
+.validity{margin:12px 0 0;text-align:center;font-size:11.5px;color:var(--muted)}
+
+/* ---------- Footer ---------- */
+.site-footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 42px}
+.footer-grid{display:grid;gap:18px}
+@media (min-width:700px){.footer-grid{grid-template-columns:1fr auto;align-items:start}}
+.footer-brand{display:flex;align-items:center;gap:9px;margin:0;font-family:var(--font-display);font-weight:600;font-size:16px}
+.footer-brand svg{color:var(--brand)}
+.footer-text{margin:7px 0 0;max-width:56ch;font-size:12.5px;color:var(--muted);line-height:1.65}
+.footer-right p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.footer-right .name{font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--ink)}
+@media (min-width:700px){.footer-right{text-align:right}}
+.footer-fine{margin:22px 0 0;text-align:center;font-size:11.5px;color:var(--muted)}
+</style>
 </head>
-<body style="font-family:system-ui,Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 20px">
-<h1>Propuesta en preparación</h1>
-<p>Cerámica Ángeles de Luz — Piloto 2 semanas, $6,000 MXN total. Aparta $3,000 MXN, resto $3,000 MXN al entregar. Después $5,000 MXN al mes.</p>
-<p>La propuesta completa se publicará aquí en cuanto se suba el Código 2.</p>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="#top" class="logo" aria-label="Cerámica Ángeles de Luz">AL</a>
+      <div class="header-text">
+        <p class="header-title">Cerámica Ángeles de Luz</p>
+        <p class="header-sub">Propuesta Piloto · WhatsApp</p>
+      </div>
+      <div class="header-actions">
+        <span class="badge-validity">Vigencia 7 días</span>
+        <button class="btn btn-dark btn-sm" data-scroll="aceptacion">Aceptar piloto</button>
+      </div>
+    </div>
+    <nav class="section-nav" aria-label="Secciones de la propuesta">
+      <div class="nav-scroll">
+        <button data-scroll="problema">Problema</button>
+        <button data-scroll="solucion">Solución</button>
+        <button data-scroll="incluye">Incluye</button>
+        <button data-scroll="cronograma">Cronograma</button>
+        <button data-scroll="inversion">Inversión</button>
+        <button data-scroll="acuerdo">Acuerdo</button>
+        <button data-scroll="aceptacion">Aceptación</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-card">
+      <div class="pill-row">
+        <span class="pill pill-brand">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Piloto 2 semanas
+        </span>
+        <span class="pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+          1 de diciembre de 2026
+        </span>
+        <span class="pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2h9l4 4v16H6z"/><path d="M9 11h7M9 15h7"/></svg>
+          Vigencia 7 días
+        </span>
+      </div>
+
+      <h1 class="serif">Propuesta Piloto<br>Tu WhatsApp<br><span class="accent">contestando solo.</span></h1>
+
+      <p class="hero-lead">Para <strong>Cerámica Ángeles de Luz</strong> — que ningún mensaje se quede sin respuesta, aunque estés pintando, atendiendo tienda o fuera de horario.</p>
+
+      <div class="party-grid">
+        <div class="party">
+          <p class="party-label">Cliente</p>
+          <p class="party-name">Cerámica Ángeles de Luz</p>
+          <p class="party-line">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Cobre 29, Col. Maza, Cuauhtémoc, CDMX · Cerca de Metro Misterios
+          </p>
+          <p class="party-note">Cerámica blanca en bisque para pintar · ~20 años · 34K seguidores</p>
+        </div>
+        <div class="party dark">
+          <p class="party-label">Proveedor</p>
+          <p class="party-name">Cosio33</p>
+          <p class="party-note" style="margin-top:4px">Soluciones de Automatización con IA</p>
+          <span class="party-tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.3 1.7.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .1 0 .8-.2 1.4z"/></svg>
+            Bot oficial · WhatsApp Cloud API
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <button class="btn btn-primary" data-scroll="aceptacion">
+          Aceptar y apartar piloto
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="btn btn-ghost" data-scroll="inversion">
+          Ver inversión
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <p class="hero-fine">Documento serio, sin letra chiquita escondida. Léelo en 5 minutos y decide con calma.</p>
+    </div>
+  </section>
+
+  <!-- 02 PROBLEMA -->
+  <section class="section wrap" id="problema">
+    <div class="section-head">
+      <div class="kicker-row"><span class="num">02</span><p class="kicker">El problema que vimos</p></div>
+      <h2 class="section-title">Tienes clientes. El reto es alcanzar a contestarles.</h2>
+      <p class="section-sub">Cuando el WhatsApp se llena, cada minuto sin respuesta es una venta que se enfría.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <p class="stat">999+</p>
+        <h3>Mensajes sin leer</h3>
+        <p class="body">La bandeja se acumula y es imposible saber quién preguntó primero, quién ya compró y quién se quedó esperando.</p>
+      </article>
+      <article class="card">
+        <div class="chip-row">
+          <span class="chip">¿Precio?</span><span class="chip">¿Dónde están?</span><span class="chip">¿Hacen envíos?</span><span class="chip">¿Mayoreo?</span>
+        </div>
+        <h3>Siempre preguntan lo mismo</h3>
+        <p class="body">Precio, ubicación, envíos y mayoreo. Son preguntas sencillas, pero si no se contestan a tiempo, la persona busca en otro lado.</p>
+      </article>
+      <article class="card">
+        <p class="question">“Mandé WhatsApp y no me respondieron.”</p>
+        <h3>Quejas que sí pesan</h3>
+        <p class="body">No es falta de interés del cliente. Es que no alcanzó a ver tu respuesta — o tu respuesta no alcanzó a llegar.</p>
+      </article>
+    </div>
+    <blockquote class="pullquote">
+      <p>“No pierdes por falta de clientes, <span>pierdes por no alcanzar a contestar.</span>”</p>
+    </blockquote>
+  </section>
+
+  <!-- 03 SOLUCIÓN -->
+  <section class="section wrap" id="solucion">
+    <div class="section-head">
+      <div class="kicker-row"><span class="num">03</span><p class="kicker">La solución</p></div>
+      <h2 class="section-title">Un bot oficial que contesta en 2 segundos, 24/7.</h2>
+      <p class="section-sub">Con tu catálogo real, tu ubicación y tus reglas. No inventa precios ni promete lo que no haces.</p>
+    </div>
+    <div class="solution-grid">
+      <div class="phone">
+        <div class="phone-head">
+          <span class="phone-avatar">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.3 1.7.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .1 0 .8-.2 1.4z"/></svg>
+          </span>
+          <div>
+            <p class="phone-name">WhatsApp · Vista previa</p>
+            <p class="phone-status"><span class="status-dot"></span> Respuesta automática · en línea</p>
+          </div>
+        </div>
+        <div class="chat">
+          <div class="bubble in">Hola, ¿cuánto cuesta el ángel con luz? ✨</div>
+          <div class="bubble out">¡Hola! Con gusto. El ángel con luz cuesta $[precio de tu catálogo]. ¿Quieres ver el catálogo completo o te ayudo a hacer tu pedido?</div>
+          <div class="bubble in">¿Dónde están ubicados?</div>
+          <div class="bubble out">Estamos en Cobre 29, Col. Maza, cerca de Metro Misterios. Lun–Sáb 10–6, Dom 10–4.</div>
+        </div>
+        <p class="phone-note">Ejemplo con tus datos. Los precios finales se cargan con tu catálogo.</p>
+      </div>
+      <div>
+        <h3 class="answers-title">Lo que contesta por ti</h3>
+        <ul class="answers">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Precio y catálogo</b><span>Ángeles con luz, Faroles estrella, Calaveras, Tazas, Búhos.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Ubicación y horario</b><span>Cobre 29 · Lun–Sáb 10–6 · Dom 10–4.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Envíos a todo México</b><span>Zonas y costos según lo que tú definas.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Mayoreo desde 12 piezas</b><span>Condiciones y precios que tú autorices.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Toma de pedidos</b><span>Pedido capturado y guardado automáticamente.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / 05 INCLUYE -->
+  <section class="section wrap" id="incluye">
+    <div class="two-col">
+      <div>
+        <div class="section-head">
+          <div class="kicker-row"><span class="num">04</span><p class="kicker">Qué incluye el piloto</p></div>
+          <h2 class="section-title">Todo listo para que funcione, no solo instalado.</h2>
+        </div>
+        <ul class="list-clean">
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Setup completo</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Conexión oficial WhatsApp</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Flujos de precio / catálogo / ubicación / envío / mayoreo / pedido</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Hoja de pedidos automática en Google Sheets</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Botón “Pasar a humano” para que la dueña tome la conversación</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Reporte semanal</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Soporte durante las 2 semanas</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-head">
+          <div class="kicker-row"><span class="num">05</span><p class="kicker">Qué no incluye</p></div>
+          <h2 class="section-title">Límites claros desde el inicio.</h2>
+        </div>
+        <div class="no-box">
+          <ul class="no-list">
+            <li><span class="cross"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>No cierra ventas complejas</li>
+            <li><span class="cross"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>No hace diseños</li>
+            <li><span class="cross"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>No maneja redes sociales</li>
+            <li><span class="cross"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>No contesta llamadas</li>
+          </ul>
+          <p class="no-note"><strong>Cuando es una venta importante, lo pasa a la dueña.</strong> El bot abre la puerta; tú cierras la venta con tu trato.</p>
+        </div>
+        <div class="safety">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <p><strong>API oficial, sin bots piratas.</strong> Tu número queda protegido con la conexión oficial de WhatsApp Cloud API.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 CRONOGRAMA -->
+  <section class="section wrap" id="cronograma">
+    <div class="section-head">
+      <div class="kicker-row"><span class="num">06</span><p class="kicker">Cronograma</p></div>
+      <h2 class="section-title">En 6 días estás en vivo.</h2>
+      <p class="section-sub">Fechas de trabajo a partir de que recibimos tu información y tu anticipo.</p>
+    </div>
+    <ol class="timeline">
+      <li><span class="day">Día 1–2</span><h3>Recibo tu info</h3><p>Catálogo, precios, envíos y preguntas frecuentes.</p>
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li><span class="day">Día 3–4</span><h3>Construyo tu bot</h3><p>Flujos de precio, catálogo, ubicación, envío, mayoreo y pedido.</p>
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li><span class="day">Día 5</span><h3>Pruebas contigo</h3><p>Lo probamos juntas antes de lanzarlo.</p>
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li><span class="day">Día 6</span><h3>Lanzamiento</h3><p>Tu WhatsApp empieza a contestar solo.</p>
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li><span class="day">Semana 1–2</span><h3>Piloto + reporte</h3><p>Seguimiento, ajustes y reporte semanal.</p></li>
+    </ol>
+  </section>
+
+  <!-- 07 INVERSIÓN -->
+  <section class="section wrap" id="inversion">
+    <div class="section-head">
+      <div class="kicker-row"><span class="num">07</span><p class="kicker">Inversión</p></div>
+      <h2 class="section-title">Un precio claro. Sin sorpresas.</h2>
+    </div>
+    <p class="currency-note"><strong>Precios en pesos mexicanos (MXN), para que sea claro para el cliente. No se cobra en dólares.</strong></p>
+
+    <div class="price-table">
+      <div class="price-head"><span>Concepto</span><span>Monto</span></div>
+      <div class="price-row">
+        <div>
+          <p class="price-name">Setup único — Piloto 2 semanas</p>
+          <p class="price-desc">Setup, conexión oficial, flujos, hoja de pedidos, pruebas, reporte y soporte.</p>
+        </div>
+        <p class="price-amount big">$6,000 MXN</p>
+      </div>
+      <div class="price-row feature">
+        <p class="price-name" style="font-size:14px;font-family:var(--font-sans);font-weight:600">50% para apartar — al aceptar</p>
+        <p class="price-amount" style="font-size:16px">$3,000 MXN</p>
+      </div>
+      <div class="price-row">
+        <p class="price-name" style="font-size:14px;font-family:var(--font-sans);font-weight:600">50% al entregar</p>
+        <p class="price-amount" style="font-size:16px">$3,000 MXN</p>
+      </div>
+      <div class="price-row feature">
+        <div>
+          <p class="price-name">Retainer opcional después del piloto</p>
+          <p class="price-desc">Mantenimiento, mejoras y reporte.</p>
+        </div>
+        <p class="price-amount big">$5,000 MXN<small>/ mes</small></p>
+      </div>
+    </div>
+
+    <div class="price-side">
+      <div class="pay-card">
+        <p class="pay-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg>
+          Formas de pago
+        </p>
+        <div class="pay-chips">
+          <span class="pay-chip">Transferencia</span>
+          <span class="pay-chip">Mercado Pago</span>
+          <span class="pay-chip">Stripe</span>
+        </div>
+      </div>
+      <div class="alert">
+        <p class="alert-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          Importante
+        </p>
+        <p class="alert-body"><strong>Sin anticipo no se inicia.</strong> El piloto se paga aunque decidas no seguir, porque el trabajo ya está hecho.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 NECESITO -->
+  <section class="section wrap" id="necesito">
+    <div class="section-head">
+      <div class="kicker-row"><span class="num">08</span><p class="kicker">Qué necesito de ti</p></div>
+      <h2 class="section-title">Si me entregas esto, avanzamos rápido.</h2>
+      <p class="section-sub">Marca lo que ya tienes listo. No tienes que tener todo perfecto para empezar.</p>
+    </div>
+    <div class="check-panel">
+      <div class="check-top">
+        <p class="check-count"><b id="checkCount">0</b> de 6 listos</p>
+        <div class="progress"><i id="checkBar"></i></div>
+      </div>
+      <div class="check-list" id="checkList">
+        <label class="check-row">
+          <input type="checkbox">
+          <span><span class="check-title">Número de WhatsApp Business</span><span class="check-desc">El número que ya usan tus clientes para escribirte.</span></span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox">
+          <span><span class="check-title">Acceso administrador a Facebook Business Manager</span><span class="check-desc">Sin pedir tu contraseña personal. Solo el acceso necesario para la conexión oficial.</span></span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox">
+          <span><span class="check-title">Catálogo con precios</span><span class="check-desc">Lista actual de piezas y precios al público.</span></span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox">
+          <span><span class="check-title">Precios de mayoreo</span><span class="check-desc">Precio desde 12 piezas y condiciones.</span></span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox">
+          <span><span class="check-title">Zonas y costos de envío</span><span class="check-desc">A dónde envías y cuánto cuesta cada zona.</span></span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox">
+          <span><span class="check-title">10 preguntas frecuentes</span><span class="check-desc">Las dudas que más te repiten en WhatsApp.</span></span>
+        </label>
+      </div>
+      <p class="check-fine">Esta lista es solo para organizarte. La aceptación formal está abajo, en la sección de Aceptación.</p>
+    </div>
+  </section>
+
+  <!-- 09 ACUERDO -->
+  <section class="section wrap" id="acuerdo">
+    <div class="section-head">
+      <div class="kicker-row"><span class="num">09</span><p class="kicker">Acuerdo simple</p></div>
+      <h2 class="section-title">6 cláusulas en lenguaje claro.</h2>
+      <p class="section-sub">Sin vueltas. Si algo no te queda claro, pregúntame antes de firmar.</p>
+    </div>
+    <div class="clauses">
+      <article class="clause"><h3>1 · Alcance</h3><p>Piloto de automatización de WhatsApp con lo incluido en esta propuesta: setup, conexión oficial, flujos, hoja de pedidos, botón “Pasar a humano”, reporte semanal y soporte por 2 semanas.</p></article>
+      <article class="clause"><h3>2 · Plazo</h3><p>2 semanas desde el lanzamiento. El lanzamiento ocurre después de las pruebas contigo.</p></article>
+      <article class="clause"><h3>3 · Pagos</h3><p>Setup $6,000 MXN: $3,000 MXN para apartar y $3,000 MXN al entregar. Sin anticipo no se inicia. El setup no es reembolsable porque el trabajo ya está hecho. Retainer opcional: $5,000 MXN / mes.</p></article>
+      <article class="clause"><h3>4 · Tú eres dueña de todo</h3><p>Tú eres dueña de tu número y tus datos. Yo no me quedo con tu cuenta, tu catálogo ni tu información.</p></article>
+      <article class="clause"><h3>5 · API oficial</h3><p>Uso de API oficial de WhatsApp Cloud API, sin bots piratas. El bot responde con la información que tú autorices.</p></article>
+      <article class="clause"><h3>6 · Cancelación</h3><p>Cualquiera puede cancelar el retainer avisando 7 días antes. El setup no es reembolsable.</p></article>
+    </div>
+
+    <div class="privacy">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <p><strong>Privacidad:</strong> tus datos de clientes solo se usan para contestar y guardar pedidos, no se venden.</p>
+    </div>
+
+    <div class="faq" id="faq" data-open="false">
+      <button type="button" id="faqBtn" aria-expanded="false" aria-controls="faqPanel">
+        <span>¿Qué pasa si un cliente pregunta algo que el bot no sabe?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-panel" id="faqPanel">El bot lo pasa a humano para que la dueña tome la conversación. No inventa respuestas.</div>
+    </div>
+  </section>
+
+  <!-- 10 ACEPTACIÓN -->
+  <section class="section wrap" id="aceptacion">
+    <div class="section-head">
+      <div class="kicker-row"><span class="num">10</span><p class="kicker">Aceptación</p></div>
+      <h2 class="section-title">¿Aceptas el piloto?</h2>
+      <p class="section-sub">Llena los datos y aparta tu lugar. La aceptación queda guardada en este documento.</p>
+    </div>
+
+    <div class="saved-banner" id="savedBanner" style="display:none">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+      <div>
+        <p class="saved-title">¡Listo! Aceptación guardada.</p>
+        <p class="saved-text" id="savedText"></p>
+      </div>
+    </div>
+
+    <form class="accept-card" id="acceptForm" novalidate>
+      <div class="accept-grid">
+        <div>
+          <div class="field">
+            <label for="nombre">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              Nombre de quien acepta *
+            </label>
+            <input id="nombre" name="nombre" type="text" placeholder="Nombre completo" autocomplete="name">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fecha">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+                Fecha *
+              </label>
+              <input id="fecha" name="fecha" type="date" value="2026-12-01">
+            </div>
+            <div class="field signature">
+              <label for="firma">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c4-1 5-11 9-11 3 0 1 8 4 8 2 0 3-2 5-2"/><path d="M3 21h18"/></svg>
+                Firma (escribe tu nombre) *
+              </label>
+              <input id="firma" name="firma" type="text" placeholder="Escribe tu nombre como firma digital">
+            </div>
+          </div>
+          <p class="form-fine">Al aceptar, confirmas el alcance, plazo y pagos descritos arriba. Tu firma es escribir tu nombre en este campo.</p>
+          <div class="form-status" id="formStatus" role="status"></div>
+        </div>
+
+        <div>
+          <div class="summary">
+            <h3>Resumen para apartar</h3>
+            <div class="sum-row"><span>Apartado hoy</span><strong>$3,000 MXN</strong></div>
+            <div class="sum-row"><span>Al entregar</span><strong>$3,000 MXN</strong></div>
+            <div class="sum-row total"><span>Total setup</span><strong>$6,000 MXN</strong></div>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Aceptar y apartar piloto</button>
+            <button type="button" class="btn btn-ghost" id="waBtn" style="margin-top:8px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.3 1.7.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .1 0 .8-.2 1.4z"/></svg>
+              Preguntar por WhatsApp
+            </button>
+            <p class="wa-note" id="waNote">Escríbele a Cosio33 por WhatsApp y pregúntale lo que necesites antes de aceptar. Cuando estés lista, regresa aquí y aparta tu piloto.</p>
+          </div>
+          <p class="validity">Vigencia: 7 días desde el 1 de diciembre de 2026.</p>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Cerámica Ángeles de Luz
+        </p>
+        <p class="footer-text">Cobre 29, Col. Maza, Cuauhtémoc, CDMX · Cerca de Metro Misterios · Lun–Sáb 10–6 · Dom 10–4</p>
+      </div>
+      <div class="footer-right">
+        <p class="name">Cosio33</p>
+        <p>Soluciones de Automatización con IA</p>
+        <p>Propuesta del 1 de diciembre de 2026</p>
+      </div>
+    </div>
+    <p class="footer-fine">Este documento resume la propuesta y el acuerdo. Guarda una captura como tu comprobante.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- Scroll ---- */
+  document.querySelectorAll("[data-scroll]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = document.getElementById(btn.getAttribute("data-scroll"));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  /* ---- Checklist ---- */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("#checkList input[type=checkbox]"));
+  var countEl = document.getElementById("checkCount");
+  var barEl = document.getElementById("checkBar");
+  function updateChecks() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    countEl.textContent = String(done);
+    barEl.style.width = (done / boxes.length * 100) + "%";
+  }
+  boxes.forEach(function (b) { b.addEventListener("change", updateChecks); });
+  updateChecks();
+
+  /* ---- FAQ ---- */
+  var faq = document.getElementById("faq");
+  var faqBtn = document.getElementById("faqBtn");
+  faqBtn.addEventListener("click", function () {
+    var open = faq.getAttribute("data-open") === "true";
+    faq.setAttribute("data-open", String(!open));
+    faqBtn.setAttribute("aria-expanded", String(!open));
+  });
+
+  /* ---- WhatsApp note ---- */
+  var waBtn = document.getElementById("waBtn");
+  var waNote = document.getElementById("waNote");
+  waBtn.addEventListener("click", function () {
+    waNote.classList.toggle("show");
+  });
+
+  /* ---- Aceptación guardada ---- */
+  var KEY = "cal_aceptacion_piloto_v2";
+  var banner = document.getElementById("savedBanner");
+  var savedText = document.getElementById("savedText");
+
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function writeSaved(list) {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function renderSaved() {
+    var list = readSaved();
+    if (!list.length) { banner.style.display = "none"; return; }
+    var last = list[0];
+    banner.style.display = "flex";
+    savedText.textContent = "Mándale captura de esta propuesta a Cosio33 para apartar tu lugar. Aceptado por " +
+      last.nombre + " · " + last.fecha;
+  }
+
+  /* ---- Formulario ---- */
+  var form = document.getElementById("acceptForm");
+  var status = document.getElementById("formStatus");
+  var submitBtn = document.getElementById("submitBtn");
+
+  function showStatus(kind, title, text) {
+    status.className = "form-status show " + kind;
+    status.innerHTML = "";
+    var strong = document.createElement("strong");
+    strong.textContent = title;
+    status.appendChild(strong);
+    status.appendChild(document.createTextNode(text));
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var nombre = document.getElementById("nombre").value.trim();
+    var fecha = document.getElementById("fecha").value;
+    var firma = document.getElementById("firma").value.trim();
+
+    if (!nombre || !fecha || !firma) {
+      showStatus("err", "Falta un dato.", "Completa nombre, fecha y firma para continuar.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Guardando…";
+
+    var entry = {
+      nombre: nombre,
+      fecha: fecha,
+      firma: firma,
+      aceptado_en: new Date().toISOString()
+    };
+    var list = readSaved();
+    list.unshift(entry);
+    var ok = writeSaved(list);
+
+    if (ok) {
+      renderSaved();
+      showStatus("ok", "¡Listo! Aceptación guardada.", "Mándale captura de esta propuesta a Cosio33 para apartar tu lugar.");
+      form.reset();
+      document.getElementById("fecha").value = "2026-12-01";
+    } else {
+      showStatus("err", "No se pudo guardar.", "El navegador bloqueó el guardado local. Toma una captura de esta aceptación y mándasela a Cosio33.");
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Aceptar y apartar piloto";
+  });
+
+  renderSaved();
+})();
+</script>
 </body>
 </html>
