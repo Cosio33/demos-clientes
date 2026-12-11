@@ -1,0 +1,216 @@
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import { GlassCard } from './vendor/liquid-glass/glass-card'
+import { GlassLayer, GlassStyles } from './vendor/liquid-glass/glass-layer'
+
+const glassOptics = {
+  bendMode: 'radial',
+  refraction: 1.08,
+  dispersion: 0.06,
+  saturation: 1.22,
+  light: 0.82,
+  rim: 0.88,
+  cursorLight: true,
+  shadow: 0.62,
+}
+
+function LiquidLink({ href, children, className = '', label }) {
+  return (
+    <a href={href} className={`liquid-link ${className}`} data-glass-host="" aria-label={label}>
+      <GlassLayer material="clear" tint={0.16} blur={1.4} optics={glassOptics} />
+      <span className="liquid-link-label">{children}</span>
+    </a>
+  )
+}
+
+const approaches = [
+  {
+    number: '01',
+    symbol: '↗',
+    title: 'Fuerza con intención',
+    description: 'Una rutina pensada para tu punto de partida y el objetivo que quieres alcanzar.',
+    className: 'approach-card--lime',
+  },
+  {
+    number: '02',
+    symbol: '✦',
+    title: 'Acompañamiento real',
+    description: 'Guía cercana para avanzar con técnica, constancia y confianza.',
+    className: 'approach-card--blue',
+  },
+  {
+    number: '03',
+    symbol: '◌',
+    title: 'Comunidad que suma',
+    description: 'Un ambiente que te recibe, celebra tus avances y te anima a volver.',
+    className: 'approach-card--violet',
+  },
+]
+
+const plans = [
+  {
+    label: 'PROPUESTA DE MUESTRA · 01',
+    title: 'A tu ritmo',
+    body: 'Acceso y una orientación inicial para empezar con claridad.',
+  },
+  {
+    label: 'PROPUESTA DE MUESTRA · 02',
+    title: 'Con acompañamiento',
+    body: 'Sesiones guiadas y seguimiento adaptados a tus metas.',
+    featured: true,
+  },
+  {
+    label: 'PROPUESTA DE MUESTRA · 03',
+    title: 'A tu medida',
+    body: 'Una experiencia personalizada para tu nivel y tu rutina.',
+  },
+]
+
+function GymPage() {
+  return (
+    <div className="dark gym-site" id="inicio">
+      <GlassStyles />
+
+      <header className="site-header">
+        <div className="container nav-shell">
+          <GlassLayer material="clear" tint={0.12} blur={2} optics={glassOptics} />
+          <a className="brand-lockup" href="#inicio" aria-label="Inicio: Tu logo aquí">
+            <span className="brand-emblem" aria-hidden="true">+</span>
+            <span className="brand-words"><small>GIMNASIO · DEMOSTRACIÓN</small><strong>Tu logo aquí</strong></span>
+          </a>
+          <nav className="main-nav" aria-label="Navegación principal">
+            <a href="#metodo">Método</a>
+            <a href="#experiencia">El espacio</a>
+            <a href="#planes">Planes</a>
+          </nav>
+          <LiquidLink href="#contacto" className="nav-visit">Conoce el gimnasio <span aria-hidden="true">↗</span></LiquidLink>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero-section" aria-labelledby="hero-title">
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow"><span className="status-dot" aria-hidden="true" /> Así se vería tu sitio aquí</p>
+              <p className="hero-kicker">ENTRENA CON INTENCIÓN · DEMO DE DISEÑO</p>
+              <h1 id="hero-title">Tu fuerza.<br /><span>Tu siguiente</span><br />nivel.</h1>
+              <p className="hero-description">Un gimnasio para construir fuerza, energía y confianza. Encuentra tu ritmo con entrenamiento inteligente y un equipo que te acompaña.</p>
+              <div className="hero-actions">
+                <a className="button-solid" href="#planes">Explorar planes <span aria-hidden="true">↘</span></a>
+                <a className="button-quiet" href="#metodo">Conocer el método <span aria-hidden="true">↗</span></a>
+              </div>
+              <div className="hero-caption"><span className="caption-line" /> Una propuesta visual que puedes personalizar para tu marca</div>
+            </div>
+
+            <div className="hero-visual" aria-label="Imagen de muestra de un gimnasio">
+              <div className="hero-image-frame">
+                <img className="hero-image" src="assets/gimnasio.png" alt="Fotografía de muestra: mujer entrenando con mancuernas en un gimnasio" />
+                <div className="photo-vignette" aria-hidden="true" />
+                <div className="image-index" aria-hidden="true"><span>01</span><i /> IMAGEN DE MUESTRA</div>
+                <GlassCard className="hero-glass-card" tint={0.2} blur={1.8} optics={glassOptics}>
+                  <div className="glass-card-topline"><span className="status-dot" aria-hidden="true" /> ESPACIO · ENERGÍA · PROGRESO</div>
+                  <p className="glass-card-title">Un lugar para<br /><strong>sentirte más fuerte.</strong></p>
+                  <p className="glass-card-caption">Imagen de ejemplo · Sustitúyela por la de tu gimnasio</p>
+                </GlassCard>
+                <div className="corner-stamp" aria-hidden="true"><span>FUERZA</span><strong>∞</strong><span>EN MOVIMIENTO</span></div>
+              </div>
+              <p className="visual-note"><span>+</span> Cambia aquí tus fotografías, colores y mensajes</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="proof-band" aria-label="Enfoques de entrenamiento">
+          <div className="container proof-items">
+            <p><span>01</span> Entrenamiento con propósito</p>
+            <i aria-hidden="true" />
+            <p><span>02</span> Acompañamiento cercano</p>
+            <i aria-hidden="true" />
+            <p><span>03</span> Progreso a tu manera</p>
+          </div>
+        </section>
+
+        <section className="method-section section-pad" id="metodo" aria-labelledby="method-title">
+          <div className="container section-heading">
+            <div>
+              <p className="section-label">01 / EL MÉTODO</p>
+              <h2 id="method-title">Entrena mejor.<br /><span>Siéntete capaz.</span></h2>
+            </div>
+            <p>Sin rutinas genéricas. Creamos una experiencia de entrenamiento que se adapta a tus metas, tu nivel y tu día a día.</p>
+          </div>
+          <div className="container approach-stage">
+            {approaches.map((item) => (
+              <GlassCard key={item.number} className={`approach-card ${item.className}`} tint={0.18} blur={1.2} optics={glassOptics}>
+                <span className="approach-number">{item.number}</span>
+                <span className="approach-symbol" aria-hidden="true">{item.symbol}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <a href="#contacto" aria-label={`Descubrir ${item.title}`}>Descubre más <span aria-hidden="true">↗</span></a>
+              </GlassCard>
+            ))}
+          </div>
+        </section>
+
+        <section className="experience-section section-pad" id="experiencia" aria-labelledby="experience-title">
+          <div className="container experience-grid">
+            <div className="experience-copy">
+              <p className="section-label">02 / EL ESPACIO</p>
+              <h2 id="experience-title">Un entorno<br />que te mueve.</h2>
+              <p className="experience-description">Cada detalle cuenta: equipo para progresar, zonas para entrenar a tu manera y una comunidad que convierte el esfuerzo en algo que disfrutas.</p>
+              <a className="text-arrow" href="#contacto">Imagina tu gimnasio aquí <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="experience-notes">
+              <div><span className="note-mark">A</span><p><strong>Espacios funcionales</strong><small>Una distribución pensada para moverte con libertad.</small></p></div>
+              <div><span className="note-mark">B</span><p><strong>Entrenamiento a tu medida</strong><small>Servicios y horarios definidos contigo.</small></p></div>
+              <div><span className="note-mark">C</span><p><strong>Una comunidad cercana</strong><small>Una identidad propia para tu gimnasio.</small></p></div>
+              <p className="sample-disclaimer">Textos de ejemplo · Personaliza esta sección con lo que hace único a tu espacio.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="plans-section section-pad" id="planes" aria-labelledby="plans-title">
+          <div className="container plans-heading">
+            <div>
+              <p className="section-label">03 / OPCIONES FLEXIBLES</p>
+              <h2 id="plans-title">Elige cómo<br /><span>quieres avanzar.</span></h2>
+            </div>
+            <p className="plan-disclaimer">Los planes y condiciones de esta página son de muestra. Los definiremos según tu negocio.</p>
+          </div>
+          <div className="container plans-stage">
+            {plans.map((plan) => (
+              <GlassCard key={plan.label} className={`plan-card${plan.featured ? ' plan-card--featured' : ''}`} tint={plan.featured ? 0.14 : 0.2} blur={1.3} optics={glassOptics}>
+                <p className="plan-label">{plan.label}</p>
+                <h3>{plan.title}</h3>
+                <p className="plan-body">{plan.body}</p>
+                <a href="#contacto">Conocer esta opción <span aria-hidden="true">↗</span></a>
+              </GlassCard>
+            ))}
+          </div>
+        </section>
+
+        <section className="contact-section" id="contacto" aria-labelledby="contact-title">
+          <div className="container contact-stage">
+            <div className="contact-glow" aria-hidden="true" />
+            <div className="contact-copy">
+              <p className="section-label">EL PRÓXIMO PASO</p>
+              <h2 id="contact-title">Haz que tu gimnasio<br /><span>se vea como se siente.</span></h2>
+              <p>Aquí puede ir tu invitación para conocer el espacio, reservar una clase o escribirte.</p>
+            </div>
+            <LiquidLink href="#inicio" className="contact-action">Solicita una visita <span aria-hidden="true">↗</span></LiquidLink>
+            <p className="contact-footnote">Botón de demostración · Conecta aquí tu formulario, WhatsApp o sistema de reservas.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-main">
+          <div className="footer-logo"><span className="brand-emblem" aria-hidden="true">+</span><span>Tu logo aquí</span></div>
+          <p>Propuesta conceptual para un sitio de gimnasio.<br /><span>Reemplaza el contenido de muestra con la identidad de tu negocio.</span></p>
+          <a className="footer-top-link" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+        </div>
+        <div className="container footer-bottom"><span>© Diseño de muestra · Contenido personalizable</span><span>Así se vería tu sitio aquí</span></div>
+      </footer>
+    </div>
+  )
+}
+
+createRoot(document.getElementById('root')).render(<GymPage />)
