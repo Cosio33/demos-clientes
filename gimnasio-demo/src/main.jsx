@@ -14,10 +14,10 @@ const glassOptics = {
   shadow: 0.62,
 }
 
-function LiquidLink({ href, children, className = '', label }) {
+function LiquidLink({ href, children, className = '', label, tint = 0.16, material = 'clear', optics = glassOptics }) {
   return (
     <a href={href} className={`liquid-link ${className}`} data-glass-host="" aria-label={label}>
-      <GlassLayer material="clear" tint={0.16} blur={1.4} optics={glassOptics} />
+      <GlassLayer material={material} tint={tint} blur={1.4} optics={optics} />
       <span className="liquid-link-label">{children}</span>
     </a>
   )
@@ -68,27 +68,27 @@ const plans = [
 
 const buttonFilters = ['Todos', 'Fuerza', 'Cardio', 'Movilidad']
 
-function ButtonsDemo() {
+function ReservaSection() {
   const [filter, setFilter] = useState('Todos')
   const [reminder, setReminder] = useState(true)
   return (
-    <section className="buttons-section section-pad" id="botones" aria-labelledby="buttons-title">
+    <section className="buttons-section section-pad" id="reserva" aria-labelledby="reserva-title">
       <div className="container section-heading">
         <div>
-          <p className="section-label">04 / PRUEBA DE BOTONES</p>
-          <h2 id="buttons-title">Toca y siente<br /><span>el vidrio.</span></h2>
+          <p className="section-label">04 / RESERVA TU CLASE</p>
+          <h2 id="reserva-title">Reserva tu<br /><span>primera clase.</span></h2>
         </div>
-        <p>Cada botón es una lente Liquid Glass: refracta el fondo en tiempo real, se hincha al pasar el cursor y se estira al mantenerlo presionado. Toca las opciones y mira cómo responde.</p>
+        <p>Elige tu enfoque, activa tu recordatorio y aparta tu lugar. Sin complicaciones, sin compromiso.</p>
       </div>
       <div className="container buttons-stage">
         <GlassCard className="buttons-card" tint={0.18} blur={1.3} optics={glassOptics}>
-          <p className="plan-label">BOTONES DE ACCIÓN · DISTINTOS MATERIALES</p>
+          <p className="plan-label">ELIGE CÓMO EMPEZAR</p>
           <div className="buttons-row">
             <LiquidLink href="#contacto" className="nav-visit">Reserva tu clase <span aria-hidden="true">↗</span></LiquidLink>
-            <a className="button-solid" href="#planes">Ver planes <span aria-hidden="true">↘</span></a>
-            <a className="button-quiet" href="#metodo">Conocer el método <span aria-hidden="true">↗</span></a>
+            <LiquidLink href="#planes" className="liquid-link--solid" material="tinted">Ver planes <span aria-hidden="true">↘</span></LiquidLink>
+            <LiquidLink href="#metodo" className="liquid-link--ghost">Conocer el método <span aria-hidden="true">↗</span></LiquidLink>
           </div>
-          <p className="plan-label">FILTRA POR ENFOQUE · TOCA UNO</p>
+          <p className="plan-label">ELIGE TU ENFOQUE</p>
           <div className="buttons-row" role="group" aria-label="Filtrar por enfoque">
             {buttonFilters.map((name) => (
               <button key={name} type="button" data-glass-host="" className={`filter-chip${filter === name ? ' filter-chip--active' : ''}`} aria-pressed={filter === name} onClick={() => setFilter(name)}>
@@ -98,7 +98,7 @@ function ButtonsDemo() {
             ))}
           </div>
           <p className="buttons-feedback" aria-live="polite">Enfoque seleccionado: <strong>{filter}</strong>{filter === 'Todos' ? ' · Se muestran todas las opciones.' : ` · Así se verían las clases de ${filter.toLowerCase()}.`}</p>
-          <p className="plan-label">INTERRUPTOR DE VIDRIO · TOCA PARA CAMBIARLO</p>
+          <p className="plan-label">TU RECORDATORIO</p>
           <button type="button" data-glass-host="" className={`glass-switch${reminder ? ' glass-switch--on' : ''}`} role="switch" aria-checked={reminder} onClick={() => setReminder(!reminder)}>
             <span className="glass-switch-track">
               <GlassLayer material="clear" tint={0.2} blur={1.4} optics={glassOptics} />
@@ -106,7 +106,7 @@ function ButtonsDemo() {
             </span>
             <span className="glass-switch-label">Recordarme mi próxima clase · {reminder ? 'Activado' : 'Desactivado'}</span>
           </button>
-          <p className="sample-disclaimer">Botones de demostración · Conecta aquí tu formulario, WhatsApp o sistema de reservas.</p>
+          <p className="sample-disclaimer">Sin compromiso · Reserva en menos de un minuto.</p>
         </GlassCard>
       </div>
     </section>
@@ -155,7 +155,7 @@ function HoursSection() {
           <p className="plan-label">UBICACIÓN DE EJEMPLO</p>
           <p className="hours-address">Tu dirección aquí<br /><span>Colonia de ejemplo, CDMX</span></p>
           <div className="hours-map" aria-label="Mapa de muestra"><span>MAPA DE MUESTRA</span><p>Reemplaza este bloque con el mapa real de tu gimnasio.</p></div>
-          <a className="text-arrow" href="#contacto">Cómo llegar <span aria-hidden="true">↗</span></a>
+          <LiquidLink href="#contacto" className="liquid-link--sm">Cómo llegar <span aria-hidden="true">↗</span></LiquidLink>
         </GlassCard>
       </div>
     </section>
@@ -223,7 +223,7 @@ function GymPage() {
             <a href="#metodo">Método</a>
             <a href="#experiencia">El espacio</a>
             <a href="#planes">Planes</a>
-            <a href="#botones">Botones</a>
+            <a href="#reserva">Reserva</a>
             <a href="#horarios">Horarios</a>
           </nav>
           <LiquidLink href="#contacto" className="nav-visit">Conoce el gimnasio <span aria-hidden="true">↗</span></LiquidLink>
@@ -239,8 +239,8 @@ function GymPage() {
               <h1 id="hero-title">Tu fuerza.<br /><span>Tu siguiente</span><br />nivel.</h1>
               <p className="hero-description">Un gimnasio para construir fuerza, energía y confianza. Encuentra tu ritmo con entrenamiento inteligente y un equipo que te acompaña.</p>
               <div className="hero-actions">
-                <a className="button-solid" href="#planes">Explorar planes <span aria-hidden="true">↘</span></a>
-                <a className="button-quiet" href="#metodo">Conocer el método <span aria-hidden="true">↗</span></a>
+                <LiquidLink href="#planes" className="liquid-link--solid" material="tinted">Explorar planes <span aria-hidden="true">↘</span></LiquidLink>
+                <LiquidLink href="#metodo" className="liquid-link--ghost">Conocer el método <span aria-hidden="true">↗</span></LiquidLink>
               </div>
               <div className="hero-caption"><span className="caption-line" /> Una propuesta visual que puedes personalizar para tu marca</div>
             </div>
@@ -287,7 +287,7 @@ function GymPage() {
                 <span className="approach-symbol" aria-hidden="true">{item.symbol}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <a href="#contacto" aria-label={`Descubrir ${item.title}`}>Descubre más <span aria-hidden="true">↗</span></a>
+                <div className="approach-link"><LiquidLink href="#contacto" className="liquid-link--sm" label={`Descubrir ${item.title}`}>Descubre más <span aria-hidden="true">↗</span></LiquidLink></div>
               </GlassCard>
             ))}
           </div>
@@ -299,7 +299,7 @@ function GymPage() {
               <p className="section-label">02 / EL ESPACIO</p>
               <h2 id="experience-title">Un entorno<br />que te mueve.</h2>
               <p className="experience-description">Cada detalle cuenta: equipo para progresar, zonas para entrenar a tu manera y una comunidad que convierte el esfuerzo en algo que disfrutas.</p>
-              <a className="text-arrow" href="#contacto">Imagina tu gimnasio aquí <span aria-hidden="true">↗</span></a>
+              <LiquidLink href="#contacto" className="liquid-link--sm">Imagina tu gimnasio aquí <span aria-hidden="true">↗</span></LiquidLink>
             </div>
             <div className="experience-notes">
               <div><span className="note-mark">A</span><p><strong>Espacios funcionales</strong><small>Una distribución pensada para moverte con libertad.</small></p></div>
@@ -324,13 +324,13 @@ function GymPage() {
                 <p className="plan-label">{plan.label}</p>
                 <h3>{plan.title}</h3>
                 <p className="plan-body">{plan.body}</p>
-                <a href="#contacto">Conocer esta opción <span aria-hidden="true">↗</span></a>
+                <div className="plan-link"><LiquidLink href="#contacto" className="liquid-link--sm">Conocer esta opción <span aria-hidden="true">↗</span></LiquidLink></div>
               </GlassCard>
             ))}
           </div>
         </section>
 
-        <ButtonsDemo />
+        <ReservaSection />
 
         <HoursSection />
 
@@ -347,7 +347,7 @@ function GymPage() {
               <p>Aquí puede ir tu invitación para conocer el espacio, reservar una clase o escribirte.</p>
             </div>
             <LiquidLink href="#inicio" className="contact-action">Solicita una visita <span aria-hidden="true">↗</span></LiquidLink>
-            <p className="contact-footnote">Botón de demostración · Conecta aquí tu formulario, WhatsApp o sistema de reservas.</p>
+            <p className="contact-footnote">Reserva sin compromiso · Te confirmamos por WhatsApp.</p>
           </div>
         </section>
       </main>
@@ -356,7 +356,7 @@ function GymPage() {
         <div className="container footer-main">
           <div className="footer-logo"><span className="brand-emblem" aria-hidden="true">+</span><span>Tu logo aquí</span></div>
           <p>Propuesta conceptual para un sitio de gimnasio.<br /><span>Reemplaza el contenido de muestra con la identidad de tu negocio.</span></p>
-          <a className="footer-top-link" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+          <LiquidLink href="#inicio" className="liquid-link--sm">Volver arriba <span aria-hidden="true">↑</span></LiquidLink>
         </div>
         <div className="container footer-bottom"><span>© Diseño de muestra · Contenido personalizable</span><span>Así se vería tu sitio aquí</span></div>
       </footer>
