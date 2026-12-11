@@ -1,0 +1,16 @@
+{
+  "name": "luz-de-barro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Página local editorial para Luz de Barro",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --format=iife --jsx=automatic --loader:.tsx=tsx --loader:.ts=ts --target=es2020 --outfile=app.js && node -e \"require('fs').renameSync('app.css','styles.css')\""
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}
