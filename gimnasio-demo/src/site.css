@@ -172,6 +172,44 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .buttons-row { gap: 10px; }
 }
 
+/* Horarios y ubicación: dos tarjetas de vidrio, datos de ejemplo. */
+.hours-section { background: linear-gradient(180deg, rgba(246,255,241,.018), transparent 78%); }
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 52px; }
+.hours-card { position: relative; display: flex; flex-direction: column; gap: 18px; min-height: 300px; padding: 28px; overflow: hidden; border: 1px solid rgba(238,249,231,.17); border-radius: 22px; color: #f3f6ef !important; background: rgba(237,247,233,.07); backdrop-filter: blur(9px) saturate(1.2); }
+.hours-list { list-style: none; margin: 0; padding: 0; }
+.hours-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(233,247,229,.11); color: #d0d8ce; font-size: 12px; font-weight: 650; }
+.hours-list li:last-child { border-bottom: 0; }
+.hours-list strong { color: var(--lime); font-size: 13px; font-weight: 800; }
+.hours-card .sample-disclaimer { position: relative; margin: auto 0 0; color: #718075; font-size: 9px; line-height: 1.6; }
+.hours-address { position: relative; margin: 0; color: #f4f7ef; font-size: 20px; font-weight: 600; letter-spacing: -.04em; line-height: 1.3; }
+.hours-address span { display: block; margin-top: 6px; color: #aeb9b0; font-size: 12px; font-weight: 500; letter-spacing: 0; }
+.hours-map { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 132px; padding: 18px; border: 1px dashed rgba(233,247,229,.28); border-radius: 16px; color: #aeb9b0; text-align: center; background: rgba(8,13,11,.4); }
+.hours-map > span { color: var(--lime); font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.hours-map p { margin: 0; font-size: 10px; line-height: 1.6; }
+.hours-card .text-arrow { position: relative; }
+
+/* Galería: tres fotos de muestra en rejilla. */
+.gallery-section { background: linear-gradient(180deg, rgba(246,255,241,.018), transparent 78%); }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-top: 52px; }
+.gallery-item { position: relative; margin: 0; overflow: hidden; border: 1px solid rgba(233,248,227,.2); border-radius: 22px; background: #141b17; box-shadow: 0 25px 60px rgba(0,0,0,.28); }
+.gallery-item img { display: block; width: 100%; height: 300px; object-fit: cover; }
+.gallery-item figcaption { display: flex; flex-direction: column; gap: 5px; padding: 16px 18px 18px; color: #edf2e9; font-size: 13px; font-weight: 700; letter-spacing: -.02em; }
+.gallery-item figcaption span { color: var(--lime); font-size: 8px; font-weight: 800; letter-spacing: .16em; }
+
+/* Testimonios de ejemplo: vidrio con cita, sin datos inventados. */
+.testimonials-section { background: linear-gradient(180deg, rgba(246,255,241,.018), transparent 78%); }
+.testimonials-stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-top: 52px; }
+.testimonial-card { position: relative; display: flex; flex-direction: column; min-height: 250px; padding: 26px; overflow: hidden; border: 1px solid rgba(238,249,231,.17); border-radius: 22px; color: #f3f6ef !important; background: rgba(237,247,233,.07); backdrop-filter: blur(9px) saturate(1.2); }
+.testimonial-mark { position: relative; color: var(--lime); font-size: 44px; font-weight: 600; line-height: .6; }
+.testimonial-card > p { position: relative; margin: 18px 0 22px; color: #e6ece3; font-size: 14px; line-height: 1.7; letter-spacing: -.01em; }
+.testimonial-card footer { position: relative; display: flex; align-items: center; gap: 10px; margin-top: auto; color: #aeb9b0; font-size: 10px; font-weight: 700; }
+.testimonial-avatar { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: #12180d; background: var(--lime); font-size: 18px; font-weight: 500; }
+@media (max-width: 680px) {
+  .hours-grid, .gallery-grid, .testimonials-stage { grid-template-columns: 1fr; margin-top: 31px; }
+  .hours-card, .testimonial-card { min-height: 0; padding: 20px; border-radius: 18px; }
+  .gallery-item img { height: 230px; }
+}
+
 /* Cierre: muestra de llamada a la acción; la página aún no está conectada a un negocio real. */
 .contact-section { padding: 12px 0 115px; }
 .contact-stage { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 38px; min-height: 265px; padding: 47px 57px; overflow: hidden; border: 1px solid rgba(239,250,232,.2); border-radius: 28px; background:

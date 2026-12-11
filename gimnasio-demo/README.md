@@ -2,6 +2,8 @@
 
 Propuesta visual en español para mostrar cómo podría verse el sitio de un gimnasio. Incluye una fotografía de muestra generada en Duck.ai y textos editables como «Tu logo aquí» y «Así se vería tu sitio aquí».
 
+Secciones: Método, El espacio, Planes, Prueba de botones Liquid Glass (botones, filtros y un interruptor interactivos), Horarios y ubicación, Galería (3 fotos de muestra, dos generadas con IA) y Testimonios de ejemplo. Los horarios, la ubicación y los testimonios son ejemplos: no hay precios, datos de contacto ni resultados atribuidos a un negocio real.
+
 ## Ver la página
 
 Abre `index.html` con un navegador moderno. La página no requiere servidor ni conexión a internet para mostrar su versión compilada: sus estilos, JavaScript y fotografía están incluidos en esta carpeta.

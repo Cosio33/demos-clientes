@@ -113,6 +113,100 @@ function ButtonsDemo() {
   )
 }
 
+const galleryItems = [
+  { src: 'assets/gimnasio.png', alt: 'Fotografía de muestra: mujer entrenando con mancuernas en un gimnasio', caption: 'Entrenamiento con mancuernas' },
+  { src: 'assets/galeria-espacio.jpg', alt: 'Fotografía de muestra: interior del gimnasio con mancuernas y luces verdes', caption: 'El espacio' },
+  { src: 'assets/galeria-clase.jpg', alt: 'Fotografía de muestra: clase grupal entrenando con mancuernas', caption: 'Clases en grupo' },
+]
+
+const testimonials = [
+  { quote: 'Llegué sin saber por dónde empezar y aquí me guiaron desde la primera sesión.', author: 'Miembro de ejemplo' },
+  { quote: 'El ambiente me hace volver: entreno a mi ritmo y siempre hay alguien que te anima.', author: 'Miembro de ejemplo' },
+  { quote: 'Por fin un lugar donde el progreso se siente, no solo se mide.', author: 'Miembro de ejemplo' },
+]
+
+const hours = [
+  { days: 'Lunes a viernes', time: '6:00 – 22:00' },
+  { days: 'Sábado', time: '8:00 – 20:00' },
+  { days: 'Domingo', time: '9:00 – 14:00' },
+]
+
+function HoursSection() {
+  return (
+    <section className="hours-section section-pad" id="horarios" aria-labelledby="hours-title">
+      <div className="container section-heading">
+        <div>
+          <p className="section-label">05 / HORARIOS Y UBICACIÓN</p>
+          <h2 id="hours-title">Ven cuando<br /><span>te toque entrenar.</span></h2>
+        </div>
+        <p>Horarios de ejemplo · Reemplázalos con los horarios reales de tu gimnasio.</p>
+      </div>
+      <div className="container hours-grid">
+        <GlassCard className="hours-card" tint={0.18} blur={1.3} optics={glassOptics}>
+          <p className="plan-label">HORARIO DE EJEMPLO</p>
+          <ul className="hours-list">
+            {hours.map((row) => (
+              <li key={row.days}><span>{row.days}</span><strong>{row.time}</strong></li>
+            ))}
+          </ul>
+          <p className="sample-disclaimer">Horarios de muestra · Defínelos según tu negocio.</p>
+        </GlassCard>
+        <GlassCard className="hours-card hours-map-card" tint={0.18} blur={1.3} optics={glassOptics}>
+          <p className="plan-label">UBICACIÓN DE EJEMPLO</p>
+          <p className="hours-address">Tu dirección aquí<br /><span>Colonia de ejemplo, CDMX</span></p>
+          <div className="hours-map" aria-label="Mapa de muestra"><span>MAPA DE MUESTRA</span><p>Reemplaza este bloque con el mapa real de tu gimnasio.</p></div>
+          <a className="text-arrow" href="#contacto">Cómo llegar <span aria-hidden="true">↗</span></a>
+        </GlassCard>
+      </div>
+    </section>
+  )
+}
+
+function GallerySection() {
+  return (
+    <section className="gallery-section section-pad" id="galeria" aria-labelledby="gallery-title">
+      <div className="container section-heading">
+        <div>
+          <p className="section-label">06 / GALERÍA</p>
+          <h2 id="gallery-title">El espacio<br /><span>en imágenes.</span></h2>
+        </div>
+        <p>Fotografías de muestra · Sustitúyelas por las fotos reales de tu gimnasio.</p>
+      </div>
+      <div className="container gallery-grid">
+        {galleryItems.map((item) => (
+          <figure className="gallery-item" key={item.src}>
+            <img src={item.src} alt={item.alt} loading="lazy" />
+            <figcaption><span>IMAGEN DE MUESTRA</span>{item.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function TestimonialsSection() {
+  return (
+    <section className="testimonials-section section-pad" id="testimonios" aria-labelledby="testimonials-title">
+      <div className="container section-heading">
+        <div>
+          <p className="section-label">07 / TESTIMONIOS</p>
+          <h2 id="testimonials-title">Lo que se siente<br /><span>entrenar aquí.</span></h2>
+        </div>
+        <p>Testimonios de ejemplo · Reemplázalos con los de tus miembros reales. Sin resultados inventados.</p>
+      </div>
+      <div className="container testimonials-stage">
+        {testimonials.map((item) => (
+          <GlassCard key={item.quote} className="testimonial-card" tint={0.18} blur={1.3} optics={glassOptics}>
+            <span className="testimonial-mark" aria-hidden="true">“</span>
+            <p>{item.quote}</p>
+            <footer><span className="testimonial-avatar" aria-hidden="true">+</span>{item.author} · Ejemplo</footer>
+          </GlassCard>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function GymPage() {
   return (
     <div className="dark gym-site" id="inicio">
@@ -130,6 +224,7 @@ function GymPage() {
             <a href="#experiencia">El espacio</a>
             <a href="#planes">Planes</a>
             <a href="#botones">Botones</a>
+            <a href="#horarios">Horarios</a>
           </nav>
           <LiquidLink href="#contacto" className="nav-visit">Conoce el gimnasio <span aria-hidden="true">↗</span></LiquidLink>
         </div>
@@ -236,6 +331,12 @@ function GymPage() {
         </section>
 
         <ButtonsDemo />
+
+        <HoursSection />
+
+        <GallerySection />
+
+        <TestimonialsSection />
 
         <section className="contact-section" id="contacto" aria-labelledby="contact-title">
           <div className="container contact-stage">
