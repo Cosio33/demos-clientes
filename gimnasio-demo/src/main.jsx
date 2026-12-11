@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { GlassCard } from './vendor/liquid-glass/glass-card'
 import { GlassLayer, GlassStyles } from './vendor/liquid-glass/glass-layer'
@@ -66,6 +66,53 @@ const plans = [
   },
 ]
 
+const buttonFilters = ['Todos', 'Fuerza', 'Cardio', 'Movilidad']
+
+function ButtonsDemo() {
+  const [filter, setFilter] = useState('Todos')
+  const [reminder, setReminder] = useState(true)
+  return (
+    <section className="buttons-section section-pad" id="botones" aria-labelledby="buttons-title">
+      <div className="container section-heading">
+        <div>
+          <p className="section-label">04 / PRUEBA DE BOTONES</p>
+          <h2 id="buttons-title">Toca y siente<br /><span>el vidrio.</span></h2>
+        </div>
+        <p>Cada botón es una lente Liquid Glass: refracta el fondo en tiempo real, se hincha al pasar el cursor y se estira al mantenerlo presionado. Toca las opciones y mira cómo responde.</p>
+      </div>
+      <div className="container buttons-stage">
+        <GlassCard className="buttons-card" tint={0.18} blur={1.3} optics={glassOptics}>
+          <p className="plan-label">BOTONES DE ACCIÓN · DISTINTOS MATERIALES</p>
+          <div className="buttons-row">
+            <LiquidLink href="#contacto" className="nav-visit">Reserva tu clase <span aria-hidden="true">↗</span></LiquidLink>
+            <a className="button-solid" href="#planes">Ver planes <span aria-hidden="true">↘</span></a>
+            <a className="button-quiet" href="#metodo">Conocer el método <span aria-hidden="true">↗</span></a>
+          </div>
+          <p className="plan-label">FILTRA POR ENFOQUE · TOCA UNO</p>
+          <div className="buttons-row" role="group" aria-label="Filtrar por enfoque">
+            {buttonFilters.map((name) => (
+              <button key={name} type="button" data-glass-host="" className={`filter-chip${filter === name ? ' filter-chip--active' : ''}`} aria-pressed={filter === name} onClick={() => setFilter(name)}>
+                <GlassLayer material="clear" tint={filter === name ? 0.32 : 0.14} blur={1.4} optics={glassOptics} />
+                <span className="liquid-link-label">{name}</span>
+              </button>
+            ))}
+          </div>
+          <p className="buttons-feedback" aria-live="polite">Enfoque seleccionado: <strong>{filter}</strong>{filter === 'Todos' ? ' · Se muestran todas las opciones.' : ` · Así se verían las clases de ${filter.toLowerCase()}.`}</p>
+          <p className="plan-label">INTERRUPTOR DE VIDRIO · TOCA PARA CAMBIARLO</p>
+          <button type="button" data-glass-host="" className={`glass-switch${reminder ? ' glass-switch--on' : ''}`} role="switch" aria-checked={reminder} onClick={() => setReminder(!reminder)}>
+            <span className="glass-switch-track">
+              <GlassLayer material="clear" tint={0.2} blur={1.4} optics={glassOptics} />
+              <span className="glass-switch-knob" aria-hidden="true" />
+            </span>
+            <span className="glass-switch-label">Recordarme mi próxima clase · {reminder ? 'Activado' : 'Desactivado'}</span>
+          </button>
+          <p className="sample-disclaimer">Botones de demostración · Conecta aquí tu formulario, WhatsApp o sistema de reservas.</p>
+        </GlassCard>
+      </div>
+    </section>
+  )
+}
+
 function GymPage() {
   return (
     <div className="dark gym-site" id="inicio">
@@ -82,6 +129,7 @@ function GymPage() {
             <a href="#metodo">Método</a>
             <a href="#experiencia">El espacio</a>
             <a href="#planes">Planes</a>
+            <a href="#botones">Botones</a>
           </nav>
           <LiquidLink href="#contacto" className="nav-visit">Conoce el gimnasio <span aria-hidden="true">↗</span></LiquidLink>
         </div>
@@ -186,6 +234,8 @@ function GymPage() {
             ))}
           </div>
         </section>
+
+        <ButtonsDemo />
 
         <section className="contact-section" id="contacto" aria-labelledby="contact-title">
           <div className="container contact-stage">
