@@ -1,0 +1,16 @@
+{
+  "name": "nacar-tienda-cosmeticos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tienda local de cosméticos con Liquid Glass",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --format=iife --jsx=automatic --target=es2020 --outfile=app.js && node -e \"require('fs').copyFileSync('src/styles.css','styles.css')\""
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
